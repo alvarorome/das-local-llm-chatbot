@@ -1,0 +1,7 @@
+.error {
+  padding: 0.85rem 1rem;
+  color: var(--error-text);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 0.9rem;
+}

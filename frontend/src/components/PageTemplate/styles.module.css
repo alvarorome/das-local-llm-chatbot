@@ -1,0 +1,20 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top, var(--page-spot), transparent 28%),
+    linear-gradient(
+      160deg,
+      var(--page-grad-start) 0%,
+      var(--page-grad-mid) 42%,
+      var(--page-grad-end) 100%
+    );
+}
+
+.main {
+  flex: 1;
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}

@@ -1,0 +1,178 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("/background.jpg") center / cover no-repeat;
+}
+
+.page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at top, var(--page-spot), transparent 32%),
+    linear-gradient(var(--auth-overlay-top), var(--auth-overlay-bottom));
+}
+
+.container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.card {
+  width: min(680px, calc(100vw - 2rem));
+  aspect-ratio: 1 / 1;
+  max-height: 680px;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  color: #ffffff;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  overflow: hidden;
+}
+
+.card h1,
+.subtitle,
+.form,
+.linkText {
+  width: min(100%, 470px);
+}
+
+.card h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  text-align: center;
+  color: var(--heading);
+}
+
+.subtitle {
+  margin: 0 0 1.4rem;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.formGroup {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.formGroup label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.formGroup input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--foreground);
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+}
+
+.formGroup input::placeholder {
+  color: var(--text-soft);
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92, 207, 255, 0.18);
+}
+
+.form button {
+  width: 100%;
+  margin-top: 0.15rem;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  background-color: var(--primary-start);
+  border: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.form button:hover:not(:disabled) {
+  background-color: var(--primary-start-hover);
+}
+
+.form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.successMessage {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--success-text);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 0.9rem;
+}
+
+.linkText {
+  margin: 1rem 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.linkText a {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.linkText a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .card {
+    aspect-ratio: auto;
+    max-height: none;
+    border-radius: 28px;
+  }
+
+  .card h1,
+  .subtitle,
+  .form,
+  .linkText {
+    width: 100%;
+  }
+}

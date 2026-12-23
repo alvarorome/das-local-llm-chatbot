@@ -1,0 +1,41 @@
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+}
+
+.summary,
+.forms {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.detail {
+  color: var(--text-secondary);
+}
+
+.usage {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.message {
+  color: var(--success-text);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

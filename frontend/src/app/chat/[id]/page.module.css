@@ -1,0 +1,68 @@
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+}
+
+.info,
+.chat {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.subtitle {
+  color: var(--text-muted);
+}
+
+.usage {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.actions {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 380px;
+  max-height: 60vh;
+  padding-right: 0.3rem;
+  overflow-y: auto;
+}
+
+.statusScreen {
+  min-height: 380px;
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  justify-items: center;
+}
+
+.pendingState {
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+  background: var(--surface-subtle);
+}
+
+.empty {
+  padding: 1rem;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

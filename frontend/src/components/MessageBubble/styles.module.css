@@ -1,0 +1,27 @@
+.message {
+  max-width: min(78%, 700px);
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  line-height: 1.5;
+}
+
+.role {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.system {
+  align-self: flex-start;
+  color: var(--foreground);
+  background: var(--surface-strong);
+}
+
+.user {
+  align-self: flex-end;
+  color: #ffffff;
+  background: color-mix(in srgb, var(--primary-start) 40%, transparent);
+  text-align: right;
+}

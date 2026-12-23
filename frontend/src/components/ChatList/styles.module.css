@@ -1,0 +1,13 @@
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.empty {
+  padding: 1.2rem;
+  text-align: center;
+  color: var(--text-soft);
+  background: var(--surface-soft);
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+}

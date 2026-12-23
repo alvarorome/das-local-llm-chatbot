@@ -1,0 +1,35 @@
+.group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.group label {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.control {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  color: var(--foreground);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  font: inherit;
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92, 207, 255, 0.18);
+}
+
+.control::placeholder {
+  color: var(--text-soft);
+}
+
+.error {
+  min-height: 1rem;
+  color: var(--error-text);
+  font-size: 0.9rem;
+}

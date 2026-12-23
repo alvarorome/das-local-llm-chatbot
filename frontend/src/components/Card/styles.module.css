@@ -1,0 +1,17 @@
+.card {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.title {
+  margin-bottom: 0.4rem;
+  color: var(--heading);
+}
+
+.subtitle {
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}

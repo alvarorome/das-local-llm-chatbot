@@ -1,0 +1,78 @@
+.feedback {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  color: var(--success-text);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 0.9rem;
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 1rem;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.9rem;
+}
+
+.userCard {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.15rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summary div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label {
+  color: var(--accent);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.summary strong {
+  color: var(--text-primary);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.block {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.helpText {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .summary,
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
