@@ -2,14 +2,15 @@
 
 # DAS — Local LLM Chat Application
 
-**A full-stack conversational AI application built with Next.js, Django REST Framework and Ollama.**
+### A full-stack conversational AI application with locally hosted language-model inference
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black?logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.2.3-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Django](https://img.shields.io/badge/Django-6.0-092E20?logo=django)](https://www.djangoproject.com/)
-[![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Ollama](https://img.shields.io/badge/LLM-Ollama-111111)](https://ollama.com/)
-[![Docker Compose](https://img.shields.io/badge/Containerization-Docker%20Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black?logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-19.2.3-61DAFB?logo=react&logoColor=black)
+![Django](https://img.shields.io/badge/Django-6.0-092E20?logo=django&logoColor=white)
+![Ollama](https://img.shields.io/badge/LLM-Ollama-111111)
+![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&logoColor=white)
+
+**Development of Applications and Services · Comillas Pontifical University (ICAI)**
 
 </div>
 
@@ -17,114 +18,100 @@
 
 ## Overview
 
-DAS (Development of Applications and Services) is a full-stack conversational AI application developed as an academic project at Comillas Pontifical University (ICAI). It provides a web interface for interacting with a locally served Large Language Model (LLM), while managing user accounts, conversations and usage limits through a REST API.
+DAS is a collaborative academic project that provides a web interface for interacting with a locally served Large Language Model (LLM), while managing user accounts, conversations and usage limits through a REST API.
 
-The application separates the user interface, application logic, persistence and language-model inference into dedicated services. The frontend is built with Next.js and React, the backend exposes a Django REST Framework API, and Ollama serves the configured LLM.
+The application separates the user interface, application logic, persistence and model inference into dedicated services.
 
-## Features
+<p align="center">
+  <img src="docs/architecture-overview.svg" width="100%" alt="DAS application architecture: Next.js frontend, Django REST API, application services, database and Ollama local inference" />
+</p>
 
-- **User authentication:** account registration, login and JWT access/refresh token flow.
-- **Conversational interface:** create conversations, send messages, retrieve chat history and delete chats.
-- **Local LLM integration:** send conversation history to an Ollama-served model (the current default is `llama3.2:3b`).
-- **User profile management:** view and update profile information and change passwords.
-- **Usage tracking:** per-user message counters, configurable quota fields and a 30-day reset cycle in the current implementation.
-- **Administration panel:** administrative user listing, email updates, password resets and manual usage resets.
-- **API documentation:** OpenAPI schema and interactive Swagger UI through `drf-spectacular`.
-- **Containerized development environment:** Docker Compose orchestration for the frontend, backend, PostgreSQL and Ollama services.
+## Product Capabilities
 
-## Architecture
+| Area | Features |
+|---|---|
+| **Authentication** | Registration, login and JWT access/refresh token flow |
+| **Conversations** | Create chats, send messages, retrieve history and delete conversations |
+| **Local inference** | Send conversation context to an Ollama-served model (`llama3.2:3b` by default) |
+| **User profiles** | View and update profile information and change passwords |
+| **Usage tracking** | Per-user message counters, configurable quota fields and 30-day reset cycle in the current implementation |
+| **Administration** | User listing, email updates, password resets and manual usage resets |
+| **API documentation** | OpenAPI schema and interactive Swagger UI through `drf-spectacular` |
+| **Local orchestration** | Docker Compose for frontend, backend, PostgreSQL and Ollama services |
+
+## Request Lifecycle
 
 ```mermaid
-flowchart LR
-    U[User / Browser] --> FE[Next.js + React Frontend]
-    FE -->|HTTP + JWT| API[Django REST Framework API]
-    API --> AUTH[Users & JWT Authentication]
-    API --> CHAT[Chat & Usage Services]
-    CHAT --> DB[(PostgreSQL<br/>or SQLite for local development)]
-    CHAT --> LLM[Ollama Client]
-    LLM --> O[Ollama Runtime]
-    O --> MODEL[Configured Local LLM<br/>default: llama3.2:3b]
+sequenceDiagram
+    actor User
+    participant UI as Next.js / React
+    participant API as Django REST API
+    participant DB as PostgreSQL / SQLite
+    participant LLM as Ollama Runtime
+    User->>UI: Sign in and submit chat message
+    UI->>API: REST request with JWT
+    API->>DB: Verify user, conversation and quota
+    API->>DB: Load conversation context
+    API->>LLM: Send system prompt + message history
+    LLM-->>API: Generated response
+    API->>DB: Persist response and update usage
+    API-->>UI: Return assistant message
+    UI-->>User: Render conversation
 ```
 
-### Main components
+## Technology Stack
 
 | Component | Technologies | Responsibility |
 |---|---|---|
-| Frontend | Next.js 16, React 19, JavaScript, CSS Modules | Authentication screens, chat interface, conversation history, profile and admin pages |
-| Backend API | Python 3.14, Django 6, Django REST Framework | Authentication, user and chat management, usage tracking and API endpoints |
-| LLM integration | Ollama Python client, Ollama runtime | Sends conversation context to a locally hosted language model |
-| Persistence | PostgreSQL 16, SQLite for local development | Stores users, conversations, messages and usage records |
-| API documentation | drf-spectacular, Swagger UI | OpenAPI schema and interactive API documentation |
-| Orchestration | Docker, Docker Compose | Runs the application services in a coordinated local environment |
+| Frontend | Next.js 16, React 19, JavaScript, CSS Modules | Authentication, chat interface, conversation history, profile and admin pages |
+| Backend API | Python 3.14+, Django 6, Django REST Framework | Authentication, user and chat management, usage tracking, API endpoints |
+| LLM integration | Ollama Python client and runtime | Local language-model inference using conversation context |
+| Persistence | PostgreSQL 16; SQLite for local development | Users, conversations, messages and usage records |
+| API documentation | drf-spectacular, OpenAPI, Swagger UI | API schema and interactive documentation |
+| Orchestration | Docker, Docker Compose | Local multi-service environment |
 
-## Repository structure
+## Repository Structure
 
 ```text
 .
 ├── backend/
-│   ├── restApi/
-│   │   ├── ai/                 # Ollama integration
-│   │   ├── chats/              # Conversations, messages and usage tracking
-│   │   ├── users/              # User accounts, profile and admin operations
-│   │   ├── healthcheck/        # Health-check endpoint
-│   │   └── restApi/            # Django project configuration and URLs
-│   ├── pyproject.toml          # Python dependencies and project metadata
-│   ├── uv.lock                 # Locked Python dependency versions
-│   └── Dockerfile
+│   └── restApi/
+│       ├── ai/                 # Ollama integration
+│       ├── chats/              # Conversations, messages and usage tracking
+│       ├── users/              # Accounts, profiles and admin operations
+│       ├── healthcheck/        # Health-check endpoint
+│       └── restApi/            # Django configuration and URL routing
 ├── frontend/
 │   ├── src/app/                # Next.js application routes
 │   ├── src/components/         # Reusable UI components
 │   ├── src/services/           # API client and application services
-│   ├── src/utils/              # Routing, storage and validation helpers
-│   ├── package.json
-│   └── Dockerfile
+│   └── src/utils/              # Routing, storage and validation helpers
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── architecture-overview.svg
 │   └── API.md
 ├── docker-compose.yml
 ├── .env.example
 └── README.md
 ```
 
-## Technology stack
-
-**Frontend**
-- Next.js `16.1.6`
-- React `19.2.3`
-- JavaScript and CSS Modules
-
-**Backend**
-- Python `3.14+`
-- Django `6.0+`
-- Django REST Framework
-- Simple JWT for token-based authentication
-- drf-spectacular for OpenAPI documentation
-- Ollama Python client
-
-**Infrastructure and data**
-- Ollama (`llama3.2:3b` by default)
-- PostgreSQL `16` (Docker Compose)
-- SQLite (local backend development)
-- Docker and Docker Compose
-- `uv` for Python dependency management
-
-## Getting started
+## Getting Started
 
 ### Prerequisites
 
-- Docker Desktop with Docker Compose **or** Python 3.14+, `uv`, Node.js 20+ and npm.
-- Ollama model storage requires additional disk space. The default model is downloaded on first startup.
+- Docker Desktop with Docker Compose, **or** Python 3.14+, `uv`, Node.js 20+ and npm.
+- Additional disk space for the Ollama model; the default model is downloaded on first startup.
 
-### Option A — Run with Docker Compose
+### Option A — Docker Compose
 
-1. Clone the repository and enter its root directory:
+1. Clone the repository:
 
    ```bash
-   git clone <your-repository-url>
-   cd <repository-folder>
+   git clone https://github.com/alvarorome/das-local-llm-chatbot.git
+   cd das-local-llm-chatbot
    ```
 
-2. Create your local environment file:
+2. Create the local environment file:
 
    ```bash
    cp .env.example .env
@@ -138,7 +125,7 @@ flowchart LR
 
 3. Edit `.env`. Replace `POSTGRES_PASSWORD` and `DJANGO_SECRET_KEY` with your own local values. Do not commit `.env`.
 
-   Generate a Django secret key with:
+   Generate a Django secret key:
 
    ```bash
    python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
@@ -173,7 +160,7 @@ ollama pull llama3.2:3b
 ollama serve
 ```
 
-If a different model is installed, set `OLLAMA_MODEL` in the backend environment file to its exact Ollama model name.
+If another model is installed, set `OLLAMA_MODEL` in the backend environment file to its exact Ollama model name.
 
 #### 2. Start the Django backend
 
@@ -197,61 +184,44 @@ npm ci
 npm run dev
 ```
 
-The frontend expects the backend at `http://localhost:8000` by default. To use another backend address, set `NEXT_PUBLIC_API_URL` in the frontend build/runtime environment as appropriate.
+The frontend expects the backend at `http://localhost:8000` by default. Configure `NEXT_PUBLIC_API_URL` if the backend is hosted elsewhere.
 
-## Local URLs
+## Local Development URLs
 
 | Service | URL |
 |---|---|
 | Frontend | http://localhost:3000 |
 | Backend API | http://localhost:8000 |
-| API documentation | http://localhost:8000/api/docs/ |
+| Swagger UI | http://localhost:8000/api/docs/ |
 | OpenAPI schema | http://localhost:8000/api/schema/ |
 | Health check | http://localhost:8000/api/healthcheck/ |
 | Ollama API | http://localhost:11434 |
 
-## API overview
+## API Overview
 
-The main API route groups include:
-
-- `/api/auth/` — obtain and refresh JWT tokens.
-- `/api/users/` — registration, profile, logout and password operations.
-- `/api/chats/` — create, list, retrieve and delete conversations; submit chat messages.
-- `/api/usage/` — retrieve the authenticated user's message usage.
-- `/api/admin/` — administrator operations for user management.
-- `/api/docs/` — interactive Swagger UI.
-
-See [docs/API.md](docs/API.md) for the routes verified in the source code.
-
-## Configuration
-
-The root `.env.example` configures Docker Compose. The backend also has its own `backend/.env.example` for local SQLite-based development.
-
-| Variable | Purpose |
+| Route group | Purpose |
 |---|---|
-| `OLLAMA_MODELS` | Comma-separated models downloaded by the initialization container |
-| `OLLAMA_MODEL` | Model selected by the backend for chat generation |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | PostgreSQL connection configuration |
-| `DJANGO_SECRET_KEY` | Django secret key passed to the backend container |
-| `DEBUG` | Django debug mode; enabled only for local development |
-| `ALLOWED_HOSTS` | Comma-separated Django allowed hosts |
-| `CORS_ALLOW_ALL_ORIGINS` | Development CORS switch; restrict this outside local development |
-| `NEXT_PUBLIC_API_URL` | Backend URL embedded into the frontend build |
+| `/api/auth/` | Obtain and refresh JWT tokens |
+| `/api/users/` | Registration, profile, logout and password operations |
+| `/api/chats/` | Create, list, retrieve and delete conversations; submit messages |
+| `/api/usage/` | Retrieve the authenticated user's message usage |
+| `/api/admin/` | Administrator operations for user management |
+| `/api/docs/` | Interactive Swagger UI |
 
-## Development notes and limitations
+See [`docs/API.md`](docs/API.md) for routes documented from the source code.
 
-- This repository documents an academic project and a local development setup; it is **not a production deployment template**.
-- The Docker backend currently starts with Django's development server. A production deployment should use a production-grade WSGI/ASGI server, HTTPS, hardened CORS/hosts settings, managed secrets and operational monitoring.
+## Development Notes & Limitations
+
+- This repository documents an academic project and local development setup; it is **not a production deployment template**.
+- The Docker backend currently starts with Django's development server. A production deployment should use a production-grade WSGI/ASGI server, HTTPS, hardened CORS/host settings, managed secrets and operational monitoring.
 - Automated tests are limited in the supplied source. Review and expand backend and frontend test coverage before relying on the application in production.
-- The configured message quota and reset behaviour are application-level demonstration features, not a billing or abuse-prevention system.
+- The message quota and reset behaviour are application-level demonstration features, not a billing or abuse-prevention system.
 - The Ollama model must be available to the Ollama service before chat requests can be processed.
 
-## Security and environment files
+## Security & Academic Attribution
 
-Never commit `.env`, database files, user data, access tokens or production credentials. The repository includes example configuration files only. Replace all example credentials and generate a unique Django secret key for each environment.
+Never commit `.env`, database files, user data, access tokens or production credentials. Replace example credentials and generate a unique Django secret key for each environment.
 
-## Academic context and attribution
+This application was developed as part of the **Development of Applications and Services (DAS)** coursework at **Comillas Pontifical University (ICAI)**. It is a collaborative academic project; see [`CONTRIBUTORS.md`](CONTRIBUTORS.md) for team attribution.
 
-This application was developed as part of the **Development of Applications and Services (DAS)** coursework at **Comillas Pontifical University (ICAI)**. It is a collaborative academic project; see [CONTRIBUTORS.md](CONTRIBUTORS.md) for the team attribution.
-
-No open-source license is currently included. Please obtain agreement from the project contributors before redistributing or reusing the source code.
+No open-source licence is currently included. Please obtain agreement from the project contributors before redistributing or reusing the source code.
